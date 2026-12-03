@@ -24,3 +24,6 @@ position across the new version (see [Library folders](Library-folders)).
   stays hidden until `BOOKSHELF_LNCRAWL_URL` is set.
 - This is for personal use. lncrawl's sources are third-party sites that change and break, so some
   fetches will fail and show an error you can retry.
+- Sources behind Cloudflare: if lncrawl runs as a container on Proxmox, it can use a
+  FlareSolverr-compatible service instead of its built-in browser; see
+  [lncrawl and FlareSolverr](lncrawl-and-FlareSolverr).
