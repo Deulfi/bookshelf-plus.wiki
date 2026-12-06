@@ -62,7 +62,11 @@ Don't publish Bookshelf's port past the proxy, so every request really does come
 KOReader sync, OPDS and WebDAV always sign in with a username and password, because devices can't
 use a proxy's login page. In `none` and `header` mode set that password under
 *Settings → Device password*, and let the proxy pass `/users`, `/syncs`, `/healthcheck`, `/opds`
-and `/webdav` through without its own login.
+and `/webdav` through without its own login, plus `/api/v1/koreader` for Readest's BookOrbit
+integration.
+
+After five wrong passwords within ten minutes, a device (or browser) has to wait up to ten minutes
+before it can try that username again.
 
 Both `none` and `header` mode refuse form posts started by other websites, since no login cookie
 protects them.

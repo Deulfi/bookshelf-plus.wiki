@@ -5,8 +5,8 @@ page collects the extras.
 
 ## Image tags and pre-releases
 
-`:latest` is the newest release. Pin a version with `image: ghcr.io/deulfi/bookshelf:0.3` (or
-`:0.3.5`) instead. Test builds are published as pre-releases (`:0.3.6-beta.1` and `:beta`) and never
+`:latest` is the newest release. Pin a version with `image: ghcr.io/deulfi/bookshelf:0.4` (or
+`:0.4.8`) instead. Test builds are published as pre-releases (`:0.4.9-beta.1` and `:beta`) and never
 move `:latest`.
 
 ## Database backups

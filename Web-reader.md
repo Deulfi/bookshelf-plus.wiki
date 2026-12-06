@@ -25,9 +25,20 @@ element), and saving there changes the bars right away. While the *Scroll distan
 focus, scrolling fills a meter that shows how far that is. Administrators get a second editor,
 *Web reader: server-wide defaults*, for the bars, themes and fonts everyone starts from.
 
-For web novels with thousands of chapters, the default bottom bar has a **chapter progress bar**: it
-only moves within the current chapter, so a slip never jumps hundreds of chapters. The book-wide
-progress bar, a chapter counter ("Chapter 812 / 2431") and a page counter are in the palette.
+The default bottom bar has a **progress button**: it shows the percentage and opens the progress
+slider. For web novels with thousands of chapters, try the **chapter progress bar** from the palette:
+it only moves within the current chapter, so a slip never jumps hundreds of chapters.
+
+The two **status lines** are small text at the top and bottom edge that stays when the bars hide. By
+default they show the chapter title and clock, and the page counter and progress. Set them to show
+only in full screen, or empty them, in the same editor.
+
+## Offline reading
+
+Installed as an app (PWA, needs HTTPS), Bookshelf keeps the last five books you opened and those
+marked with *Send to reader* on the device, up to 1 GB. When the server can't be reached, the app
+opens the book you read last. Reading time and position are sent later; if another device read on in
+the meantime, its position stays. Signing out removes the saved books.
 
 ## Tap areas (page mode)
 
@@ -65,7 +76,8 @@ Everything around the book is JSON in three layers, each merged on top of the pr
    on disk or drop in one you got from someone else. A broken file is ignored (the settings page
    says why) instead of breaking the reader.
 
-Merge rules: objects merge key by key, and `layout.top` / `layout.bottom` replace the default list.
+Merge rules: objects merge key by key, and `layout.top`, `bottom`, `statusTop` and
+`statusBottom` replace the default list.
 `themes`, `settings.fonts`, `settings.sections` (by `id`) and each section's `controls` (by `key`)
 merge entry by entry, so you only list what you add or change. `"hidden": true` removes an entry.
 
@@ -94,7 +106,8 @@ merge entry by entry, so you only list what you add or change. `"hidden": true` 
 ```
 
 - **Bar elements:** `exit`, `title`, `chapter-title`, `spacer` (flexible), `space` (fixed width),
-  `toc`, `search`, `settings`, `bar-editor`, `theme-toggle`, `fullscreen`, `prev-chapter`,
+  `toc`, `search`, `settings`, `bar-editor`, `theme-toggle`, `fullscreen`, `orientation-lock`
+  (Android, in full screen), `time`, `battery`, `progress-popover`, `prev-chapter`,
   `next-chapter`, `prev-page`, `next-page`, `go-back`, `go-forward`, `progress-bar`, `progress-text`,
   `chapter-progress`, `chapter-counter`, `page-counter`, plus any plugin. Their options are the ones
   the bar editor shows (e.g. `{"id": "chapter-counter", "format": "Ch. {current}"}`).
@@ -109,7 +122,7 @@ merge entry by entry, so you only list what you add or change. `"hidden": true` 
 - **Chapter auto-advance:** `layout.chapterFlow` sets `overscrollPx` (how far to keep scrolling),
   `settleMs` (how long to rest at the end before overscroll counts, so a fast fling stops at the
   chapter end), `resetMs` and `cooldownMs`. The numbers are detailed in
-  [docs/tuning.md](https://github.com/Deulfi/Bookshelf/blob/main/docs/tuning.md).
+  [Tuning](Tuning).
 
 ## Writing a bar element (plugin)
 

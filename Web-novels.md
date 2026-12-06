@@ -18,6 +18,10 @@ the tab shows progress; when it finishes, the EPUB lands in your library like an
 **Check for new chapters** button re-fetches it later, and *Replace file* keeps your reading
 position across the new version (see [Library folders](Library-folders)).
 
+To keep a book you already have up to date, use *Link web source* on its page: Bookshelf finds the
+novel on the source, fetches the chapters and replaces the book's file, keeping your position. A
+failed or canceled fetch has a **Try again** button, which continues where lncrawl stopped.
+
 ## Notes
 
 - Bookshelf only talks to lncrawl's REST API — it does no scraping itself, and the Web novels tab

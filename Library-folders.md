@@ -5,10 +5,12 @@ Uploaded books get a folder of their own, following Audiobookshelf's
 
 | Book | Stored as |
 | --- | --- |
-| In a series, with a number | `Author/Series/Vol 2 - Title/Title.epub` |
-| In a series, without a number | `Author/Series/Title/Title.epub` |
-| Not in a series | `Author/Title/Title.epub` |
-| Without an author | `Title/Title.epub` |
+| In a series, with a number | `Author/Series/Vol 2 - Title/file.epub` |
+| In a series, without a number | `Author/Series/Title/file.epub` |
+| Not in a series | `Author/Title/file.epub` |
+| Without an author | `Title/file.epub` |
+
+`file.epub` is the name the book was uploaded with.
 
 Editing a book's title, author or series moves its file to match. Files you copy in yourself stay
 where you put them, in any layout.
@@ -17,6 +19,21 @@ Without `BOOKSHELF_INGEST_DIR` every user has their own library folder, `<data d
 (`/data/books/<user id>/` in Docker). With it, all books live in that one shared folder. With a
 shared folder only administrators can scan, and new files found there belong to the first
 administrator.
+
+## File naming
+
+Administrators can change the layout under *Settings → File naming*, with a live preview. The
+default pattern is `[{author}/][{series}/][Vol {seriesIndex} - ]{title}/{originalFilename}`:
+
+- `{title}` is replaced by the book's value. Also available: `{author}`, `{series}`,
+  `{seriesIndex}`, `{language}`, `{publisher}` and `{originalFilename}`.
+- `{author|Unknown}` has a fallback for a missing value.
+- `[ ]` is left out when a value inside it is missing.
+- `/` starts a new folder. The extension is added by itself.
+
+A new pattern applies to uploads and later edits. *Match existing books* lists the books that are
+stored elsewhere and moves the ones you tick, together with covers and other files that belong to
+them.
 
 ## Scans
 
@@ -35,8 +52,8 @@ moved into this layout on the first scan.
 
 Scans skip every file and folder whose name starts with a dot (such as Syncthing's `.stfolder` and
 `.stversions`) and names matching the patterns under *Settings → Library folders → Skip names* or in
-`BOOKSHELF_SCAN_IGNORE`; both apply. Books already imported from such a folder are removed from the
-library on the next scan; their files are left alone.
+`BOOKSHELF_SCAN_IGNORE`; both apply. Books already imported from a dot folder are removed from the
+library on the next scan (their files are left alone); books that match a pattern stay.
 
 ## New versions of a book
 

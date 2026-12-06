@@ -49,8 +49,8 @@ files in `<data dir>/reader/` (`layout.json`, `settings.json`, `themes.json`; ad
   `static/js/reader/bars.js` (for example `S` for the settings), and existing files and the
   preview pick it up without further changes.
 - *Chapter counter*, option *Skip front matter*: leading entries named cover, title page,
-  copyright, contents, dedication, and similar are not counted. The book page's "Chapter x of y"
-  still counts every table-of-contents entry.
+  copyright, contents, dedication, and similar are not counted. On by default; the book page's
+  "Chapter x of y" always skips them.
 
 ## Rename an account (for example when switching to header auth)
 
