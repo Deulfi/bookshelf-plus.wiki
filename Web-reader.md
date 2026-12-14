@@ -1,17 +1,39 @@
 # Web reader
 
-*Read in Browser* on a book page (or the cover in *Continue reading*) opens the built-in reader.
+*Read in Browser* on a book page (or the cover in *Continue reading*) opens the built-in reader. It
+reads EPUB, MOBI, AZW3, FB2 and CBZ files; scripts inside a book are blocked.
+
 Tap near the top or bottom edge to show the bars; they hide again after a few seconds. In scroll
 mode, keep scrolling past the end of a chapter to load the next one (and past the start to go back).
-Your settings are saved to your account.
+On the last page of a book, a label says *Last chapter*. In comics (CBZ), the page counter counts
+the comic's pages and the chapter buttons turn the page.
+
+Your settings are saved to your account. One of them, *Keep the screen on while reading*, is off by
+default. It only appears over HTTPS and in browsers that support it.
 
 ## Reading position
 
 The reader shares the KOReader progress sync record with KOReader and Readest. EPUB positions are
 stored as KOReader XPointers (`/body/DocFragment[12]/body/p[3]`), so each app opens where another
-left off; book pages show the chapter ("Chapter 151 of 1,100"). When another device read on since
-you last read in this browser, the reader asks where to continue. *Reader settings → Sync* can
-switch that to always use the latest position.
+left off. When another device read on since you last read in this browser, the reader asks where to
+continue. *Reader settings → Sync* can switch that to always use the latest position.
+
+A book's page shows the chapter and its number, such as 151/1,100. The pencil next to it lets you
+set the position yourself, by percentage or by chapter. *Chapter list* shows which number belongs to
+which chapter: Bookshelf+ counts the entries in the table of contents, so its numbers can differ
+from the ones in the titles.
+
+In KOReader, *Progress sync → Document matching method* can stay on *Binary*. *Filename* works too,
+if the file on the e-reader has the name shown on the book's page.
+
+## Reading sessions
+
+*Reading sessions* on a book's page lists when and how long you read, in the web reader, KOReader
+and Readest. KOReader's sessions come from its statistics, so they need the statistics sync. Press a
+session to continue where it ended.
+
+The web reader shows up with its browser and system, such as *Web reader (Brave PWA, Android)*. You
+can give it another name under *Reader settings → This device*. Every browser keeps its own name.
 
 ## Arranging the bars
 
@@ -117,8 +139,8 @@ merge entry by entry, so you only list what you add or change. `"hidden": true` 
   and reference them with `file`.
 - **Controls:** `range`, `select`, `segmented`, `toggle`, `color` and `themes`. A control with a
   `css` template (`{value}` is replaced) adds its own setting; select and segmented options can carry
-  their own `css`. The built-in keys `theme`, `fontFamily`, `flow`, `maxWidth`, `margin`, `columns`
-  and `autoAdvance` drive the reader itself.
+  their own `css`. The built-in keys `theme`, `fontFamily`, `flow`, `tapPattern`, `autoAdvance`,
+  `keepAwake`, `maxWidth`, `margin`, `columns` and `syncConflict` drive the reader itself.
 - **Chapter auto-advance:** `layout.chapterFlow` sets `overscrollPx` (how far to keep scrolling),
   `settleMs` (how long to rest at the end before overscroll counts, so a fast fling stops at the
   chapter end), `resetMs` and `cooldownMs`. The numbers are detailed in
@@ -129,6 +151,9 @@ merge entry by entry, so you only list what you add or change. `"hidden": true` 
 Bar elements are small JavaScript modules. Put a `.js` file in `<data dir>/reader/plugins/` and it
 appears in the bar editor for every user; nothing else to configure. Only whoever runs the server
 can add plugins, since they run in the reader with the user's login.
+
+Since 0.4.13 the reader blocks inline scripts. Use `addEventListener` instead of `onclick="…"` in
+HTML, and no `eval`.
 
 ```js
 export default {

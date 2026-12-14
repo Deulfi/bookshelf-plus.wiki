@@ -61,7 +61,7 @@ is no rename button; these commands do it in the Docker container (here named `b
 the proxy sending `alice`). Make a copy of `/data` first, or at least of `/data/bookshelf.db`.
 
 1. List the accounts. If the first header login already created an empty `alice`, delete it under
-   *Settings → Users* while signed in as `admin` (usernames are unique).
+   *Users* while signed in as `admin` (usernames are unique).
 
    ```sh
    docker exec bookshelf python -c "import sqlite3; print(sqlite3.connect('/data/bookshelf.db').execute('select id, username, is_admin from users').fetchall())"
@@ -84,5 +84,5 @@ because the proxy's name is lowercased before it is matched. An email address wo
 ## Environment
 
 `BOOKSHELF_DATA_DIR` (default `./data`, `/data` in the image) and `BOOKSHELF_PORT` (default `8080`)
-control where files live and which port is used; the full list is in the README's configuration
-table.
+control where files live and which port is used; the full list is in the README under
+[Settings](https://github.com/Deulfi/bookshelf-plus#settings).

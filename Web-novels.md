@@ -14,9 +14,16 @@ updated.
    - `BOOKSHELF_LNCRAWL_VERIFY_TLS` — set to `false` for a self-signed certificate.
 
 A **Web novels** tab then appears. Paste a novel's URL and lncrawl crawls it in the background while
-the tab shows progress; when it finishes, the EPUB lands in your library like any upload. A
-**Check for new chapters** button re-fetches it later, and *Replace file* keeps your reading
-position across the new version (see [Library folders](Library-folders)).
+the tab shows progress; when it finishes, the EPUB lands in your library like any upload.
+
+lncrawl keeps working when you leave the tab, but Bookshelf+ only collects the result while the tab
+or the book's page is open. If a novel hasn't arrived in your library, open the tab again and leave
+it open for a moment.
+
+**Check for new chapters**, on the tab or on the book's page, updates the book later. The new
+version replaces the book's file and your reading position stays (see
+[Library folders](Library-folders)). If nothing changed, the file stays as it is, so your e-reader
+doesn't need to download it again. The tab shows when a novel was last checked and what came of it.
 
 To keep a book you already have up to date, use *Link web source* on its page: Bookshelf+ finds the
 novel on the source, fetches the chapters and replaces the book's file, keeping your position. A

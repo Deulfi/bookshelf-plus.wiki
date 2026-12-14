@@ -13,7 +13,8 @@ Uploaded books get a folder of their own, following Audiobookshelf's
 `file.epub` is the name the book was uploaded with.
 
 Editing a book's title, author or series moves its file to match. Files you copy in yourself stay
-where you put them, in any layout.
+where you put them, in any layout, until you make such an edit. If the file can't be moved, for
+example in a read-only folder, your edit is saved and the file stays where it is.
 
 Without `BOOKSHELF_INGEST_DIR` every user has their own library folder, `<data dir>/books/<user id>/`
 (`/data/books/<user id>/` in Docker). With it, all books live in that one shared folder. With a

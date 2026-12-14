@@ -12,8 +12,8 @@ server with your Bookshelf+ address (no path, for example `http://192.168.1.10:8
 and your password, and turn on:
 
 - **Sync progress** — your reading position, shared with KOReader and the web reader.
-- **Sync stats** — Readest's reading time, which then shows in the statistics and in a book's
-  session log under the device name you gave Readest.
+- **Sync stats** — Readest's reading time, which then shows in the statistics and under *Reading
+  sessions* on a book's page, with the device name you gave Readest.
 
 You can leave *Sync notes* and *Sync book states* on or off — Bookshelf+ has no BookOrbit highlight,
 bookmark or reading-status sync, so they do nothing here; turning them off just stops Readest from
