@@ -1,7 +1,7 @@
 # Tuning
 
 Details that are too fine for the [README](https://github.com/Deulfi/bookshelf-plus) but handy when
-dialling Bookshelf in. File paths are relative to the repository.
+dialling Bookshelf+ in. File paths are relative to the repository.
 
 ## Restart after changing CSS or JS
 
@@ -54,7 +54,7 @@ files in `<data dir>/reader/` (`layout.json`, `settings.json`, `themes.json`; ad
 
 ## Rename an account (for example when switching to header auth)
 
-With `BOOKSHELF_AUTH=header`, Bookshelf signs in the account whose username is the name your proxy
+With `BOOKSHELF_AUTH=header`, Bookshelf+ signs in the account whose username is the name your proxy
 sends, lowercased. If there is none, it creates a new, empty one (an admin only if it is the first
 account). To keep using an existing account such as `admin`, rename it to the proxy's name. There
 is no rename button; these commands do it in the Docker container (here named `bookshelf`, with

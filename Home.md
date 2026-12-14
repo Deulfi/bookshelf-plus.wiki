@@ -1,4 +1,4 @@
-# Bookshelf wiki
+# Bookshelf+ wiki
 
 Longer guides and reference that would clutter the [README](https://github.com/Deulfi/bookshelf-plus).
 

@@ -11,7 +11,7 @@ move `:latest`.
 
 ## Database backups
 
-Before an update changes the database, Bookshelf copies it to `/data/backups/`. Delete old copies
+Before an update changes the database, Bookshelf+ copies it to `/data/backups/`. Delete old copies
 there whenever you like.
 
 ## Proxmox VE

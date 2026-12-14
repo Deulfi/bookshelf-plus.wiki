@@ -4,7 +4,7 @@
 
 - **`password`** (default): the login page, with accounts made on the setup page, by an
   administrator or with the command line.
-- **`none`**: single-user mode without a login. Everyone who can reach Bookshelf uses the first
+- **`none`**: single-user mode without a login. Everyone who can reach Bookshelf+ uses the first
   administrator's account (created as `admin` on first start). Only use it on a home network or
   behind a proxy that asks for a login.
 - **`header`**: a reverse proxy signs people in (for example Authelia, Authentik or oauth2-proxy,
@@ -13,10 +13,10 @@
 ## How header mode maps users to accounts
 
 The header does **not** carry one fixed username. The proxy puts the **currently signed-in user's**
-name in it on **every request**, so different users send different values, and Bookshelf reads the
+name in it on **every request**, so different users send different values, and Bookshelf+ reads the
 header fresh on each request.
 
-Bookshelf then looks that name up:
+Bookshelf+ then looks that name up:
 
 - **The account already exists** → you are signed in as it. The header name is the account key, so
   keep it stable in your proxy (use the login name, not a display name that can change).
@@ -31,8 +31,8 @@ are. (Devices still need a password — see below.)
 
 Authelia's forward-auth endpoint returns the signed-in user in response headers — `Remote-User`,
 and alongside it `Remote-Groups`, `Remote-Name` and `Remote-Email`. Your reverse proxy (nginx,
-Traefik, Caddy, …) copies those onto the request it forwards to Bookshelf. With the default
-`BOOKSHELF_AUTH_HEADER=Remote-User`, the request Bookshelf receives looks like:
+Traefik, Caddy, …) copies those onto the request it forwards to Bookshelf+. With the default
+`BOOKSHELF_AUTH_HEADER=Remote-User`, the request Bookshelf+ receives looks like:
 
 ```http
 GET /library HTTP/1.1
@@ -43,7 +43,7 @@ Remote-Name: Alice Example
 Remote-Email: alice@example.com
 ```
 
-Bookshelf reads only `Remote-User` (so it signs in `alice`); the other headers are ignored. If your
+Bookshelf+ reads only `Remote-User` (so it signs in `alice`); the other headers are ignored. If your
 proxy or IdP uses a different header name — Authentik's `X-authentik-username`, oauth2-proxy's
 `X-Forwarded-User`, and so on — set `BOOKSHELF_AUTH_HEADER` to match.
 
@@ -55,7 +55,7 @@ Authelia's own documentation for that part.
 Set `BOOKSHELF_AUTH_PROXIES` to the proxy's IP or network (for example `172.16.0.0/12`) so nobody
 else can send the header. A request that carries `BOOKSHELF_AUTH_HEADER` from any other address is
 rejected with **403**, so a client on the network can't just send `Remote-User: admin` and walk in.
-Don't publish Bookshelf's port past the proxy, so every request really does come through it.
+Don't publish the port of Bookshelf+ past the proxy, so every request really does come through it.
 
 ## Devices and proxy pass-through
 

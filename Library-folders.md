@@ -57,7 +57,7 @@ library on the next scan (their files are left alone); books that match a patter
 
 ## New versions of a book
 
-KOReader, Readest and Bookshelf tell books apart by a hash of the file, so a new version (a web
+KOReader, Readest and Bookshelf+ tell books apart by a hash of the file, so a new version (a web
 novel with more chapters) is a different document to them. Use *Replace file* on the book's page, or
 copy the new file over the old one in the library folder.
 

@@ -35,7 +35,7 @@ only in full screen, or empty them, in the same editor.
 
 ## Offline reading
 
-Installed as an app (PWA, needs HTTPS), Bookshelf keeps the last five books you opened and those
+Installed as an app (PWA, needs HTTPS), Bookshelf+ keeps the last five books you opened and those
 marked with *Send to reader* on the device, up to 1 GB. When the server can't be reached, the app
 opens the book you read last. Reading time and position are sent later; if another device read on in
 the meantime, its position stays. Signing out removes the saved books.

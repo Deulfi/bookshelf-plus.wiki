@@ -4,7 +4,7 @@
 makes [lightnovel-crawler](https://github.com/lncrawl/lightnovel-crawler)
 (lncrawl) use a [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr)-compatible service
 for Cloudflare-protected sources. It is meant for lncrawl running as an **OCI-image container on
-Proxmox VE**, and it runs on the Proxmox host. It isn't needed for Bookshelf itself; it helps
+Proxmox VE**, and it runs on the Proxmox host. It isn't needed for Bookshelf+ itself; it helps
 when the lncrawl server behind [Web novels](Web-novels) can't get past Cloudflare.
 
 lncrawl has no FlareSolverr support of its own: the request was declined in
