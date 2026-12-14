@@ -1,6 +1,6 @@
 # Tuning
 
-Details that are too fine for the [README](https://github.com/Deulfi/Bookshelf) but handy when
+Details that are too fine for the [README](https://github.com/Deulfi/bookshelf-plus) but handy when
 dialling Bookshelf in. File paths are relative to the repository.
 
 ## Restart after changing CSS or JS
@@ -43,7 +43,7 @@ files in `<data dir>/reader/` (`layout.json`, `settings.json`, `themes.json`; ad
 - Fonts: put font files (`.woff2`, `.woff`, `.ttf`, `.otf`) in `<data dir>/reader/fonts/` and list
   them in `settings.fonts` with a `file` entry.
 - Bar element plugins: any `.js` file in `<data dir>/reader/plugins/` loads for everyone, see
-  [`docs/reader-plugin-example.js`](https://github.com/Deulfi/Bookshelf/blob/main/docs/reader-plugin-example.js).
+  [`docs/reader-plugin-example.js`](https://github.com/Deulfi/bookshelf-plus/blob/main/docs/reader-plugin-example.js).
 - Tap patterns for page mode: text files in `<data dir>/reader/taps/`, see
   [Web reader](Web-reader). Other letters than `L`, `R` and `T` are ignored for now; a new action is one entry in `ACTIONS` in
   `static/js/reader/bars.js` (for example `S` for the settings), and existing files and the

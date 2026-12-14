@@ -66,7 +66,7 @@ Kindle, Edges, Halves, L-shape and Fine grid.
 Everything around the book is JSON in three layers, each merged on top of the previous one:
 
 1. **Built-in defaults:**
-   [`bookshelf/reader/defaults/`](https://github.com/Deulfi/Bookshelf/tree/main/bookshelf/reader/defaults)
+   [`bookshelf/reader/defaults/`](https://github.com/Deulfi/bookshelf-plus/tree/main/bookshelf/reader/defaults)
    (`layout.json`, `settings.json`, `themes.json`). *Settings → Web reader → current defaults* shows
    the result.
 2. **Server-wide overrides:** files with the same names in `<data dir>/reader/` (`/data/reader/` in
@@ -145,9 +145,9 @@ export default {
 }
 ```
 
-[`docs/reader-plugin-example.js`](https://github.com/Deulfi/Bookshelf/blob/main/docs/reader-plugin-example.js)
+[`docs/reader-plugin-example.js`](https://github.com/Deulfi/bookshelf-plus/blob/main/docs/reader-plugin-example.js)
 is a complete, commented example (a clock with the reading time left in the chapter) that documents
 `ctx` (book, navigation, settings, UI helpers) and the `location` passed to `update()`. The built-in
 elements in
-[`bookshelf/static/js/reader/elements/`](https://github.com/Deulfi/Bookshelf/tree/main/bookshelf/static/js/reader/elements)
+[`bookshelf/static/js/reader/elements/`](https://github.com/Deulfi/bookshelf-plus/tree/main/bookshelf/static/js/reader/elements)
 use the same format.

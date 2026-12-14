@@ -1,6 +1,6 @@
 # Deployment and updates
 
-The [README](https://github.com/Deulfi/Bookshelf) covers the normal Docker Compose setup. This
+The [README](https://github.com/Deulfi/bookshelf-plus) covers the normal Docker Compose setup. This
 page collects the extras.
 
 ## Image tags and pre-releases

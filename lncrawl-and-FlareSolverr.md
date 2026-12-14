@@ -1,6 +1,6 @@
 # lncrawl and FlareSolverr
 
-[`tools/lncrawl-flaresolverr/lncrawl-flaresolverr.sh`](https://github.com/Deulfi/Bookshelf/blob/main/tools/lncrawl-flaresolverr/lncrawl-flaresolverr.sh)
+[`tools/lncrawl-flaresolverr/lncrawl-flaresolverr.sh`](https://github.com/Deulfi/bookshelf-plus/blob/main/tools/lncrawl-flaresolverr/lncrawl-flaresolverr.sh)
 makes [lightnovel-crawler](https://github.com/lncrawl/lightnovel-crawler)
 (lncrawl) use a [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr)-compatible service
 for Cloudflare-protected sources. It is meant for lncrawl running as an **OCI-image container on

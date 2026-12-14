@@ -1,6 +1,6 @@
 # Bookshelf wiki
 
-Longer guides and reference that would clutter the [README](https://github.com/Deulfi/Bookshelf).
+Longer guides and reference that would clutter the [README](https://github.com/Deulfi/bookshelf-plus).
 
 - **[Web reader](Web-reader)** — bars, tap areas, the JSON configuration layers, bar elements,
   themes, fonts, controls, chapter auto-advance and writing a bar-element plugin.
@@ -19,4 +19,4 @@ Longer guides and reference that would clutter the [README](https://github.com/D
   account and other fine knobs.
 
 For the architecture and contribution conventions see
-[CLAUDE.md](https://github.com/Deulfi/Bookshelf/blob/main/CLAUDE.md).
+[CLAUDE.md](https://github.com/Deulfi/bookshelf-plus/blob/main/CLAUDE.md).
